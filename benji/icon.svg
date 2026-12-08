@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Benji's icon: the Fox (avatars/fox.json, as avatar.rs draws it at rest)
+       on a dark tile of the macOS icon shape, as Titan's own icon. Build the
+       .icns from this with icon/build.sh. -->
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2d2d30"/>
+      <stop offset="1" stop-color="#19191b"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="10"/>
+      <feOffset dy="10"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.3"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="185.4" fill="url(#tile)" filter="url(#shadow)"/>
+  <g transform="translate(174.9 183.5) scale(6.577)">
+    <!-- The shade behind the body, the body, its marks, the eyes. -->
+    <path transform="translate(2.5 3)" fill="#96928d" d="M30 30H70C80 30 86 36 86 46V66C86 79 72 88 50 88C28 88 14 79 14 66V46C14 36 20 30 30 30Z M16 40L14 12C14 9 16 8 19 9.5L42 31Z M84 40L58 31L81 9.5C84 8 86 9 86 12Z"/>
+    <path fill="#f2ede4" d="M30 30H70C80 30 86 36 86 46V66C86 79 72 88 50 88C28 88 14 79 14 66V46C14 36 20 30 30 30Z M16 40L14 12C14 9 16 8 19 9.5L42 31Z M84 40L58 31L81 9.5C84 8 86 9 86 12Z"/>
+    <path fill="#e8572a" d="M16 40L14 12C14 9 16 8 19 9.5L42 31Z M84 40L58 31L81 9.5C84 8 86 9 86 12Z"/>
+    <path fill="#1c1c1c" d="M19.5 33L18.5 16L33 29.5Z M80.5 33L67 29.5L81.5 16Z"/>
+    <path fill="#e8572a" d="M27 30.5H73L52.2 69C51.2 70.8 48.8 70.8 47.8 69Z"/>
+    <path fill="#151515" d="M45 72A5 5 0 1 1 55 72A5 5 0 1 1 45 72Z"/>
+    <rect x="24.71" y="48.95" width="6.58" height="18.1" rx="3.29" fill="#151515"/>
+    <rect x="68.71" y="48.95" width="6.58" height="18.1" rx="3.29" fill="#151515"/>
+  </g>
+</svg>

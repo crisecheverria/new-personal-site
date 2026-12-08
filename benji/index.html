@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Benji — Claude in your Mac's notch</title>
+  <meta name="description" content="Benji is a small Mac app: creatures that live in the notch, each with a Claude session of its own. Drag one onto a terminal, VS Code or Figma window and ask it for something there." />
+  <meta property="og:title" content="Benji — Claude in your Mac's notch" />
+  <meta property="og:description" content="Little creatures in the notch, each with a Claude session of its own. Drag one onto the window you're working in and ask." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://cristianecheverria.com/benji/" />
+  <meta name="theme-color" content="#0b0b0d" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../apps.css?v=1" />
+  <link rel="stylesheet" href="benji.css?v=1" />
+</head>
+<body data-releases="crisecheverria/benji-releases" data-dmg="Benji.dmg">
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="/">Cristian Echeverria</a>
+    <nav aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#can">What it can do</a>
+      <a href="#faces">Faces</a>
+      <a href="#install">Install</a>
+      <a class="button primary" href="https://github.com/crisecheverria/benji-releases/releases/latest/download/Benji.dmg">Download</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero benji-hero">
+      <!-- A drawing of the top of a Mac screen, made in HTML. Not a screenshot. -->
+      <div class="screen" aria-label="A drawing of the top of a Mac screen: a fox-faced Benji hangs under the notch with its box open, answering a question">
+        <div class="menubar">
+          <span class="apple"></span><b>Ghostty</b><span>Shell</span>
+          <span class="right">09:41</span>
+        </div>
+        <div class="bgwin" aria-hidden="true">
+          <div class="bgwin-bar"><i></i><i></i><i></i><span>~/calendar</span></div>
+<pre><span class="p">~/calendar</span> cargo test
+running 38 tests
+test date::parses_iso ... <span class="ok">ok</span>
+test date::parses_us_order ... <span class="ok">ok</span>
+test result: <span class="ok">ok</span>. 38 passed; 0 failed</pre>
+        </div>
+        <div class="notch"></div>
+        <div class="hang">
+          <div id="notch-face" class="notch-face"></div>
+          <div class="box">
+            <p class="answer">The tests fail because <code>parse_date</code> reads the month as the day. I fixed it in <code>src/date.rs:42</code> and all 38 pass now.</p>
+            <p class="ask">why are the date tests failing?</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-text">
+        <p class="eyebrow">A Mac app for Claude Code</p>
+        <h1>Benji</h1>
+        <p class="lede">A little creature in your notch <em>with a Claude session of its own.</em></p>
+        <p class="hero-sub">Drag a Benji onto the window you're working in, click it and ask. It works in that window's folder, and its face tells you how it's going, so you can get on with something else.</p>
+        <p class="actions">
+          <a class="button primary" href="https://github.com/crisecheverria/benji-releases/releases/latest/download/Benji.dmg">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5 12 7.5M3 14h10"/></svg>
+            Download for macOS
+          </a>
+          <a class="button" href="#how">How it works</a>
+        </p>
+        <p class="req"><span data-version hidden></span>macOS 13 or later · Apple Silicon · needs <a href="https://claude.com/claude-code" target="_blank" rel="noopener">Claude Code</a></p>
+      </div>
+    </section>
+
+    <section class="chapter" id="how">
+      <p class="label"><b>01</b>How it works</p>
+      <div class="reveal">
+        <h2>Carry it over. <em>Ask it there.</em></h2>
+        <p class="intro">One Benji always waits at home in the notch. On a Mac without a notch, home is an icon in the menu bar.</p>
+        <ol class="steps">
+          <li><h3>Drag it onto a window</h3><p>It sits on the window's top or bottom edge, where you dropped it, and goes along when the window moves.</p></li>
+          <li><h3>Click it and ask</h3><p>A box opens under it. What you type goes to its Claude session, which starts in that window's folder.</p></li>
+          <li><h3>Watch its face</h3><p>A dot shows how the session is doing. When it needs a permission or an answer, the question shows above the box.</p></li>
+        </ol>
+
+        <div class="moods" aria-label="Benji's states">
+          <figure data-face="cat" data-status="thinking"><figcaption><i style="--c:#b48cff"></i>Thinking</figcaption></figure>
+          <figure data-face="cat" data-status="working"><figcaption><i style="--c:#5aa9ff"></i>Working</figcaption></figure>
+          <figure data-face="cat" data-status="needs" data-mood="waiting"><figcaption><i style="--c:#ffb340"></i>Needs you</figcaption></figure>
+          <figure data-face="cat" data-status="done" data-mood="done"><figcaption><i style="--c:#4cd964"></i>Done</figcaption></figure>
+          <figure data-face="cat" data-status="failed" data-mood="failed"><figcaption><i style="--c:#ff453a"></i>Failed</figcaption></figure>
+        </div>
+
+        <div class="placeholder wide">
+          <div>
+            <span class="tag">Placeholder · short video</span>
+            <p>Dragging a Benji from the notch onto a Ghostty window, asking it to run the tests, and its face going from working to done.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="where">
+      <p class="label"><b>02</b>Where it sits</p>
+      <div class="reveal">
+        <h2>On the windows <em>you work in.</em></h2>
+        <p class="intro">Each Benji belongs to the window it sits on. When the window is hidden, so is the Benji; if its session needs you meanwhile, it waits at home where you'll see it. Close the window and it comes home.</p>
+        <div class="apps">
+          <span>Ghostty</span><span>Terminal</span><span>iTerm2</span><span>kitty</span><span>Rex</span><span>VS Code</span><span>Figma</span><span><a href="/titan/">Titan</a></span>
+        </div>
+        <p class="statement">Several Benjis, several windows, several sessions, all at once.</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="can">
+      <p class="label"><b>03</b>What it can do</p>
+      <div class="reveal">
+        <h2>It knows <em>where it is.</em></h2>
+        <p class="intro">Every Benji is a full Claude Code session, plus tools for the window it sits on.</p>
+        <ul class="rows">
+          <li><h3>Your terminal</h3><p>It types a command at your own prompt and runs it, your aliases included, then reads the output to check it worked.</p></li>
+          <li><h3>Your editor</h3><p>With Neovim open in the terminal, or VS Code with the Claude Code extension, it sees the file you're in, your selection and the errors, and can open a file at a line.</p></li>
+          <li><h3>Your screen</h3><p>It can take a picture of its window, a design in Figma say, and asks you each time first. In Figma it also reads your selection through Figma's own tools when they're on.</p></li>
+          <li><h3>Word documents</h3><p>Reads, creates and edits <code>.docx</code> files. Changes are made in place, so the rest keeps its styles, comments and tracked changes.</p></li>
+          <li><h3>Reminders</h3><p>"Remind me to send the invoice at five." Todos go into Apple Reminders, on your Mac and your phone.</p></li>
+          <li><h3>Your connectors</h3><p>Google Docs, Drive, Gmail, Slack, Jira: the connectors on your Claude account work too.</p></li>
+          <li><h3>Earlier sessions</h3><p>It finds your earlier Claude sessions on this Mac when you refer to other work.</p></li>
+        </ul>
+        <div class="placeholder">
+          <div>
+            <span class="tag">Placeholder · screenshot</span>
+            <p>A Benji sitting on the top edge of a VS Code window with its box open, answering about the selected code.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="modes">
+      <p class="label"><b>04</b>You decide</p>
+      <div class="reveal">
+        <h2>As careful <em>as you want.</em></h2>
+        <p class="intro">Each Benji has a mode: what its session may do without asking. Right-click it › Mode to change it, even while it works.</p>
+        <div class="tiles">
+          <div class="tile"><span class="k">Ask First</span><h3>Every time</h3><p>Asks before anything that needs approval.</p></div>
+          <div class="tile"><span class="k">Accept Edits</span><h3>Files, freely</h3><p>Edits files without asking, asks for the rest.</p></div>
+          <div class="tile"><span class="k">Auto · the usual</span><h3>Safe things</h3><p>Lets safe actions through and blocks risky ones.</p></div>
+          <div class="tile"><span class="k">YOLO</span><h3>Nothing</h3><p>Asks nothing at all. For when you're sure.</p></div>
+        </div>
+        <ul class="rows spaced">
+          <li><h3>It keeps running</h3><p>Sessions run in a background process, so they carry on when Benji quits and pick up where they were when it opens.</p></li>
+          <li><h3>Take it further</h3><p><strong>Open session</strong> carries a conversation on in Claude Code in a terminal, as a copy, or hands it over to Claude Desktop.</p></li>
+          <li><h3>The right account</h3><p>A session runs as the Claude account that owns its folder: work projects on the work login, your own on yours.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="chapter" id="faces">
+      <p class="label"><b>05</b>Faces</p>
+      <div class="reveal">
+        <h2>Pick <em>a face.</em></h2>
+        <p class="intro">Fox, bear, cat, ghost, rocket and the rest of the <a href="https://github.com/DominikScholz/open-bot-avatar" target="_blank" rel="noopener">Open Bot Avatar</a> gallery. Choose one for every Benji in Settings, or give each its own. Click one here to put it in the notch above.</p>
+        <div class="gallery" id="gallery"></div>
+      </div>
+    </section>
+
+    <section class="chapter" id="install">
+      <p class="label"><b>06</b>Install</p>
+      <div class="reveal">
+        <h2>Three steps, <em>then drag.</em></h2>
+        <ol class="steps">
+          <li><h3>Install Claude Code</h3><p>Benji runs <a href="https://claude.com/claude-code" target="_blank" rel="noopener">Claude Code</a> with the account you sign in to it with. No API key to paste.</p></li>
+          <li><h3>Download Benji</h3><p>Open <code>Benji.dmg</code> and drag Benji into Applications. It updates itself from then on.</p></li>
+          <li><h3>Allow what you use</h3><p>Typing into your terminal needs Accessibility; pictures of a window need Screen Recording. macOS asks when they're first used.</p></li>
+        </ol>
+        <p class="note">With <a href="/titan/">Titan</a> installed, Benji sits on Titan's windows too and starts sessions the way Titan's settings say. Benji's own settings are in <code>~/.config/benji/config</code>.</p>
+        <pre class="block"><span class="c"># ~/.config/benji/config</span>
+<span class="k">assistant-avatar</span> = fox
+<span class="k">assistant-color</span> = #ffb37a
+<span class="k">claude-pane</span> = lean
+<span class="k">claude-account</span> = Work, ~/.claude-work, ~/work</pre>
+      </div>
+    </section>
+
+    <section class="chapter" id="faq">
+      <p class="label"><b>07</b>Questions</p>
+      <div class="faq reveal">
+        <details><summary>Do I need Titan?</summary><p>No. Benji works on its own. With Titan installed it also sits on Titan's windows and reads Titan's settings.</p></details>
+        <details><summary>Do I need an API key?</summary><p>No. Benji asks Claude through Claude Code, using the login you already have.</p></details>
+        <details><summary>My Mac has no notch.</summary><p>Then home is an icon in the menu bar, among the other apps'. Click it for the box, or press and drag to carry a Benji out.</p></details>
+        <details><summary>Can it see my screen?</summary><p>Only the window it sits on, and only when you say yes: it asks before each picture, unless you chose YOLO mode.</p></details>
+        <details><summary>Which Macs does it run on?</summary><p>Macs with Apple Silicon (M1 or newer) on macOS 13 or later.</p></details>
+      </div>
+    </section>
+
+    <section class="get">
+      <div class="get-faces" aria-hidden="true">
+        <span data-face="bear"></span><span data-face="ghost"></span><span data-face="fox"></span><span data-face="rocket"></span><span data-face="bunny"></span>
+      </div>
+      <h2>Someone to ask, <em>right where you work.</em></h2>
+      <p class="actions">
+        <a class="button primary" href="https://github.com/crisecheverria/benji-releases/releases/latest/download/Benji.dmg">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5 12 7.5M3 14h10"/></svg>
+          Download Benji
+        </a>
+      </p>
+      <p class="req"><span data-version hidden></span>macOS 13 or later · Apple Silicon · needs Claude Code</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Benji · built by <a href="/">Cristian Echeverria</a> · faces from <a href="https://github.com/DominikScholz/open-bot-avatar" target="_blank" rel="noopener">Open Bot Avatar</a> (MIT)</span>
+    <span><a href="/titan/">Titan</a> · <a href="/notas/">Notas</a> · <a href="/">← Home</a></span>
+  </footer>
+
+  <script src="faces-data.js?v=1"></script>
+  <script src="benji.js?v=1"></script>
+  <script src="../apps.js?v=1"></script>
+</body>
+</html>

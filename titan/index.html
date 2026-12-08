@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Titan — a terminal for working with Claude Code, for macOS</title>
+  <meta name="description" content="Titan is a native macOS terminal for working with Claude Code: Claude sessions, shells and browser panes side by side, in tabs and splits. Sessions keep running when the app quits, and Claude can run workers in parallel." />
+  <meta property="og:title" content="Titan — a terminal for working with Claude Code" />
+  <meta property="og:description" content="Claude sessions, shells and browser panes side by side, in one native Mac app." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://cristianecheverria.com/titan/" />
+  <meta property="og:image" content="https://cristianecheverria.com/titan/icon.png" />
+  <meta name="theme-color" content="#0b0b0d" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../apps.css?v=1" />
+  <link rel="stylesheet" href="titan.css?v=1" />
+</head>
+<body data-releases="crisecheverria/titan-releases" data-dmg="Titan.dmg">
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="/">Cristian Echeverria</a>
+    <nav aria-label="Sections">
+      <a href="#panes">Panes</a>
+      <a href="#claude">Claude</a>
+      <a href="#workers">Workers</a>
+      <a href="#install">Install</a>
+      <a class="button primary" href="https://github.com/crisecheverria/titan-releases/releases/latest/download/Titan.dmg">Download</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero titan-hero">
+      <div class="hero-text">
+        <p class="eyebrow"><img src="icon.png" width="44" height="44" alt="" />A Mac app for Claude Code</p>
+        <h1>Titan</h1>
+        <p class="lede">A terminal where <em>Claude sits beside your shells,</em> not inside one.</p>
+        <p class="hero-sub">Claude Code sessions, shells and browser panes side by side, in tabs and splits. Replies read like documents, permissions ask in a card, and sessions keep working after you quit.</p>
+        <p class="actions">
+          <a class="button primary" href="https://github.com/crisecheverria/titan-releases/releases/latest/download/Titan.dmg">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5 12 7.5M3 14h10"/></svg>
+            Download for macOS
+          </a>
+          <a class="button" href="#claude">See what it does</a>
+        </p>
+        <p class="req"><span data-version hidden></span>macOS 13 or later · Apple Silicon · needs <a href="https://claude.com/claude-code" target="_blank" rel="noopener">Claude Code</a></p>
+      </div>
+
+      <!-- A drawing of a Titan window, made in HTML. Not a screenshot. -->
+      <figure class="sketch" aria-label="A drawing of a Titan window: a Claude session on the left, a shell running a dev server top right and a browser pane showing the page bottom right">
+        <div class="win">
+          <div class="win-bar">
+            <i></i><i></i><i></i>
+            <div class="tabs"><span class="on">site</span><span>api</span><span>notes</span></div>
+          </div>
+          <div class="win-body">
+            <div class="pane claude">
+              <div class="feed">
+                <p class="you">The hero looks cramped on phones. Can you fix it and check?</p>
+                <p class="step"><b>Read</b> src/style.css</p>
+                <p class="step"><b>Edit</b> src/style.css <span class="plus">+6</span> <span class="minus">−2</span></p>
+                <p class="step"><b>browser_screenshot</b> localhost:5173 at 390 px</p>
+                <p class="reply">Fixed: the title now scales with the screen and the buttons wrap. The screenshot at 390 px shows it fits.</p>
+              </div>
+              <div class="composer">
+                <span class="caret"></span>
+                <div class="chips"><span>Opus</span><span>High</span><span>Auto</span></div>
+              </div>
+            </div>
+            <div class="stack">
+              <div class="pane shell">
+<pre><span class="p">~/site</span> npm run dev
+  VITE ready in 312 ms
+  ➜ Local: <u>localhost:5173</u>
+  page reload src/style.css</pre>
+              </div>
+              <div class="pane browser">
+                <div class="url">localhost:5173</div>
+                <div class="page"><b></b><i></i><i></i><i class="s"></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption>A sketch of a Titan window. Screenshots below.</figcaption>
+      </figure>
+    </section>
+
+    <section class="chapter" id="panes">
+      <p class="label"><b>01</b>Panes and tabs</p>
+      <div class="reveal">
+        <h2>Four kinds of pane, <em>one window.</em></h2>
+        <p class="intro">A tab holds one pane or several, split side by side or one above the other. Put a Claude session next to the shell it is working in and the page it is building.</p>
+        <div class="tiles">
+          <div class="tile"><span class="k">⌘N</span><h3>Claude pane</h3><p>A Claude Code session shown as a feed, with a composer at the bottom.</p></div>
+          <div class="tile"><span class="k">⌘D</span><h3>Shell</h3><p>A real terminal running your login shell, built on Ghostty's terminal engine and its themes.</p></div>
+          <div class="tile"><span class="k">⌘⇧B</span><h3>Browser</h3><p>A web page beside the code: your dev server, or a page Claude is testing.</p></div>
+          <div class="tile"><span class="k">⌘-click</span><h3>Markdown viewer</h3><p>A Markdown file drawn the way replies are, following the file as it changes.</p></div>
+        </div>
+        <div class="placeholder">
+          <div>
+            <span class="tag">Placeholder · screenshot</span>
+            <p>Titan with a Claude pane, a shell and a browser pane split in one tab, on a real project.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="claude">
+      <p class="label"><b>02</b>The Claude pane</p>
+      <div class="reveal">
+        <h2>Claude Code, <em>made to be read.</em></h2>
+        <p class="intro">Titan runs the Claude Code you already have and gives it a proper window: replies rendered as documents, every tool call on one line, and the controls where you can see them.</p>
+        <ul class="rows">
+          <li><h3>Replies as documents</h3><p>Markdown with real headings, tables and code. Mermaid blocks are drawn as diagrams you can zoom; an HTML page Claude writes shows live in the feed.</p></li>
+          <li><h3>One line per step</h3><p>Each tool call is a single line that unfolds to its input and output. A subagent is one line too, with what it is doing now and how long it took.</p></li>
+          <li><h3>Permissions in a card</h3><p>When Claude wants to run a command or edit a file, a card above the composer asks: Allow (<kbd>⌘↩</kbd>), Always allow, or Deny.</p></li>
+          <li><h3>Model, effort, mode</h3><p>Chips under the composer switch them for the session. The top line shows the folder, the branch, the cost and how much context is used.</p></li>
+          <li><h3>Talk while it works</h3><p><kbd>↩</kbd> sends into the running turn, <kbd>⌥↩</kbd> queues for when it ends, <kbd>⌘.</kbd> interrupts. Attach files and images by pasting or dropping them.</p></li>
+          <li><h3>Sessions keep running</h3><p>Claude runs in a small background process, so a session goes on working after Titan quits, and Titan picks it up again when it opens.</p></li>
+        </ul>
+
+        <div class="lean">
+          <div>
+            <h3>Lean or full</h3>
+            <p>A full pane is Claude Code as it comes. A lean pane starts with Titan's short prompt and a few tools, and loads the rest when it needs them: about <strong>5,500 tokens</strong> of context to start with, against about <strong>38,000</strong>. Quick questions stay quick.</p>
+          </div>
+          <div class="meter" aria-label="Starting context: lean about 5,500 tokens, full about 38,000">
+            <div><span>Lean</span><i style="--w: 14.5%"></i><em>≈ 5.5k</em></div>
+            <div><span>Full</span><i style="--w: 100%"></i><em>≈ 38k</em></div>
+          </div>
+        </div>
+
+        <div class="placeholder wide">
+          <div>
+            <span class="tag">Placeholder · short video</span>
+            <p>A Claude pane at work: a message sent, tool calls folding into lines, a permission card answered, and a reply with a diagram.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="browser">
+      <p class="label"><b>03</b>Claude drives Titan</p>
+      <div class="reveal">
+        <h2>It can see the page <em>and run the server.</em></h2>
+        <p class="intro">Claude in Titan has tools for Titan itself. It opens a pane beside the conversation to run your dev server where you can watch it, then opens the page in a browser pane, clicks through it and takes screenshots to check its own work.</p>
+        <ul class="rows">
+          <li><h3>Browser tools</h3><p>Open a URL, read the page as text, click, type, run JavaScript, read the console and take a screenshot, all in a pane you can see.</p></li>
+          <li><h3>Panes you allow</h3><p>Claude types into and reads only the panes it opened and the ones you let it use. Running something asks you first, and a log shows what agents did.</p></li>
+          <li><h3>Earlier sessions</h3><p>Claude can find and read your earlier Claude sessions by words in their title, folder or content, so "what we did yesterday" just works.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="chapter" id="workers">
+      <p class="label"><b>04</b>Workers</p>
+      <div class="reveal">
+        <h2>Several things <em>at once.</em></h2>
+        <p class="intro">Ask for three changes and Claude can hand each one to a worker: a Claude session of its own, with a model and effort that fit the job. A cheap, fast model for a rename; a stronger one for a hard bug.</p>
+        <ol class="steps">
+          <li><h3>You ask</h3><p>"Fix the login bug, update the README and bump the dependencies."</p></li>
+          <li><h3>Workers start</h3><p>Each shows as a card in your conversation with its status, and runs in a tab of its own.</p></li>
+          <li><h3>They report back</h3><p>When one finishes, or needs you, the card says so. Click it to read what it did.</p></li>
+        </ol>
+        <div class="placeholder">
+          <div>
+            <span class="tag">Placeholder · screenshot</span>
+            <p>A conversation with three worker cards: two done, one waiting on you.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="details">
+      <p class="label"><b>05</b>The small things</p>
+      <div class="reveal">
+        <h2>Made for <em>long days</em> in a terminal.</h2>
+        <ul class="rows">
+          <li><h3>Click to open</h3><p><kbd>⌘</kbd>-click a file in a shell, or click one in a reply: Markdown opens in a viewer beside it, code in your editor at the right line.</p></li>
+          <li><h3>Comes back as you left it</h3><p>Shells reopen in their last folder after a restart, and programs like nvim or lazygit can ask to come back too.</p></li>
+          <li><h3>Floating panes</h3><p>Pull any pane out into a small window that stays on top, shrink it to a pill, and put it back when you're done.</p></li>
+          <li><h3>Projects in a sidebar</h3><p>Tabs can run down the left, grouped under their repositories, with a worktree's tab under its main checkout.</p></li>
+          <li><h3>Worktrees</h3><p><kbd>⌘⇧N</kbd> starts a Claude session on a new branch in its own worktree, bringing along the ignored files it needs.</p></li>
+          <li><h3>More than one account</h3><p>Name which Claude login owns which folders: work projects run on the work account, your own on yours.</p></li>
+          <li><h3>Themes</h3><p>Any Ghostty theme, or Titan's own Paper and Graphite, following your Mac between light and dark.</p></li>
+          <li><h3>Stays awake</h3><p>Optionally keeps the Mac from sleeping while Claude is working.</p></li>
+        </ul>
+
+        <h3 class="sub">Keys worth knowing</h3>
+        <dl class="keys">
+          <div><dt>Command palette</dt><dd><kbd>⌘P</kbd></dd></div>
+          <div><dt>New Claude session</dt><dd><kbd>⌘N</kbd></dd></div>
+          <div><dt>Split right / down</dt><dd><kbd>⌘D</kbd> <kbd>⌘⇧D</kbd></dd></div>
+          <div><dt>Claude split</dt><dd><kbd>⌘⌥D</kbd></dd></div>
+          <div><dt>Browser pane</dt><dd><kbd>⌘⇧B</kbd></dd></div>
+          <div><dt>Sessions, open and past</dt><dd><kbd>⌘K</kbd></dd></div>
+          <div><dt>Go to one waiting on you</dt><dd><kbd>⌘J</kbd></dd></div>
+          <div><dt>Expand a pane</dt><dd><kbd>⌘⇧↩</kbd></dd></div>
+          <div><dt>All shortcuts</dt><dd><kbd>⌘/</kbd></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="chapter" id="install">
+      <p class="label"><b>06</b>Install</p>
+      <div class="reveal">
+        <h2>Up and running <em>in a minute.</em></h2>
+        <ol class="steps">
+          <li><h3>Install Claude Code</h3><p>Titan runs <a href="https://claude.com/claude-code" target="_blank" rel="noopener">Claude Code</a> and uses the account you sign in to it with. No API key to paste.</p></li>
+          <li><h3>Download Titan</h3><p>Open <code>Titan.dmg</code> and drag Titan into Applications.</p></li>
+          <li><h3>Open a folder</h3><p><kbd>⌘O</kbd> starts a Claude session in a project. <kbd>⌘,</kbd> opens Settings.</p></li>
+        </ol>
+        <p class="note">Settings live in one plain file, <code>~/.config/titan/config</code>, a <code>key = value</code> a line. Settings changes it for you; <kbd>⌘⌥,</kbd> opens it.</p>
+        <pre class="block"><span class="c"># ~/.config/titan/config</span>
+<span class="k">theme</span> = light:Titan Paper,dark:Titan Graphite
+<span class="k">claude-pane</span> = lean
+<span class="k">tab-position</span> = left
+<span class="k">sidebar-projects</span> = true
+<span class="k">claude-account</span> = Work, ~/.claude-work, ~/work</pre>
+      </div>
+    </section>
+
+    <section class="chapter" id="faq">
+      <p class="label"><b>07</b>Questions</p>
+      <div class="faq reveal">
+        <details><summary>Do I need an API key?</summary><p>No. Titan starts Claude Code for you, with the login you already have. Install Claude Code and sign in once.</p></details>
+        <details><summary>Does it replace my terminal?</summary><p>It can. Shells in Titan are full terminals running your login shell, with Ghostty's engine and themes. Or keep your terminal and use Titan for the Claude work.</p></details>
+        <details><summary>What happens to a session when I quit?</summary><p>It keeps going. Claude runs in a background process, and Titan reattaches to it when it opens again. Closing a pane is what ends its session.</p></details>
+        <details><summary>Which Macs does it run on?</summary><p>Macs with Apple Silicon (M1 or newer) on macOS 13 or later. Intel Macs aren't supported.</p></details>
+        <details><summary>Does it work with Benji?</summary><p>Yes. <a href="/benji/">Benji</a> sits on Titan's windows and starts its sessions the way Titan's settings say.</p></details>
+      </div>
+    </section>
+
+    <section class="get">
+      <h2>Give Claude <em>a proper window.</em></h2>
+      <p class="actions">
+        <a class="button primary" href="https://github.com/crisecheverria/titan-releases/releases/latest/download/Titan.dmg">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5 12 7.5M3 14h10"/></svg>
+          Download Titan
+        </a>
+      </p>
+      <p class="req"><span data-version hidden></span>macOS 13 or later · Apple Silicon · needs Claude Code</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Titan · built by <a href="/">Cristian Echeverria</a></span>
+    <span><a href="/benji/">Benji</a> · <a href="/notas/">Notas</a> · <a href="/">← Home</a></span>
+  </footer>
+
+  <script src="../apps.js?v=1"></script>
+</body>
+</html>

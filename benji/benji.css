@@ -1,0 +1,146 @@
+/* Benji's page: the shared app page look, in the fox's warm orange. */
+:root { --accent: #ffb37a; --accent-ink: #0b0b0d; }
+
+.face { width: 100%; height: auto; overflow: visible; }
+.face .eye { transform-box: fill-box; transform-origin: center; transition: transform 90ms ease; }
+.face.blink .eye { transform: scaleY(0.1); }
+.face .eyes { transition: transform 260ms var(--ease-out); }
+
+/* ── Hero: the top of a Mac screen with a Benji under the notch ─────────── */
+
+.benji-hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 64px; align-items: center; }
+.benji-hero .screen { order: 2; }
+@media (max-width: 1020px) {
+  .benji-hero { grid-template-columns: 1fr; }
+  .benji-hero .screen { height: 420px; }
+}
+
+.screen {
+  position: relative;
+  height: 470px;
+  border-radius: 22px 22px 0 0;
+  border: 10px solid #1a1a1d;
+  border-bottom: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 20% 110%, rgba(255, 140, 80, 0.35), transparent 60%),
+    radial-gradient(90% 80% at 90% 100%, rgba(140, 120, 255, 0.35), transparent 60%),
+    linear-gradient(180deg, #23202a, #141318);
+  box-shadow: 0 60px 140px -50px rgba(255, 150, 90, 0.45);
+  -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent);
+  mask-image: linear-gradient(180deg, #000 72%, transparent);
+  animation: rise 1100ms var(--ease-out) both 100ms;
+}
+@keyframes rise { from { opacity: 0; transform: translateY(26px); } }
+.menubar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 30px;
+  padding: 0 16px;
+  background: rgba(20, 19, 24, 0.55);
+  backdrop-filter: blur(10px);
+  font: 500 12px/1 var(--sans);
+  color: rgba(255, 255, 255, 0.75);
+}
+.menubar b { font-weight: 600; color: #fff; }
+.menubar .apple { width: 11px; height: 13px; border-radius: 50% 50% 45% 45%; background: rgba(255, 255, 255, 0.8); }
+.menubar .right { margin-left: auto; }
+@media (max-width: 560px) { .menubar span:not(.apple):not(.right) { display: none; } }
+.notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 190px;
+  height: 32px;
+  transform: translateX(-50%);
+  background: #000;
+  border-radius: 0 0 14px 14px;
+}
+.hang { position: absolute; top: 6px; left: 50%; width: min(360px, 86%); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; }
+.notch-face { position: relative; z-index: 2; width: 64px; height: 64px; }
+.notch-face.hop { animation: hop 600ms var(--ease-out); }
+@keyframes hop { 0% { transform: translateY(-30px) scale(0.6); opacity: 0; } 60% { transform: translateY(4px) scale(1.05); opacity: 1; } }
+.box {
+  width: 100%;
+  margin-top: 8px;
+  padding: 14px 14px 12px;
+  border-radius: 16px;
+  background: rgba(22, 21, 26, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.8);
+  font: 400 13.5px/1.55 var(--sans);
+  color: #ece8e0;
+  animation: open 700ms var(--ease-out) both 900ms;
+  transform-origin: top center;
+}
+@keyframes open { from { opacity: 0; transform: translateY(-10px) scale(0.96); } }
+.box p { margin: 0; }
+.box code { font-size: 0.78em; }
+.box .ask { margin-top: 12px; padding: 9px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.06); color: rgba(255, 255, 255, 0.6); font-size: 13px; }
+
+/* ── Moods: one face in each state ──────────────────────────────────────── */
+
+.moods { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin: 52px 0 0; }
+.moods figure { margin: 0; padding: 22px 18px 16px; border-radius: 16px; border: 1px solid var(--line); background: var(--bg-raise); }
+.moods .face { max-width: 92px; margin: 0 auto; }
+.moods figcaption { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 14px; font: 500 11px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.moods figcaption i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+@media (max-width: 700px) { .moods { grid-template-columns: repeat(3, 1fr); } }
+
+/* ── Where it sits ──────────────────────────────────────────────────────── */
+
+.apps { display: flex; flex-wrap: wrap; gap: 10px; }
+.apps span { padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line-strong); font: 400 22px/1 var(--serif); }
+.apps a { text-decoration: none; color: var(--accent); }
+
+.rows.spaced { margin-top: 48px; }
+
+/* ── Faces gallery ──────────────────────────────────────────────────────── */
+
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); gap: 12px; }
+.pick {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 10px 12px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--bg-raise);
+  color: var(--muted);
+  font: 500 11px/1 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 200ms ease, transform 250ms var(--ease-out), color 200ms ease;
+}
+.pick .face { width: 60px; }
+.pick:hover { border-color: var(--line-strong); color: var(--ink); transform: translateY(-3px); }
+.pick:active { transform: scale(0.96); }
+.pick.on { border-color: var(--accent); color: var(--accent); }
+
+.note { margin: 40px 0 16px; font-size: 15.5px; }
+
+.get-faces { display: flex; justify-content: center; gap: 18px; margin-bottom: 34px; }
+.get-faces span { width: 58px; }
+.get-faces span:nth-child(odd) { transform: translateY(8px); }
+
+/* The terminal behind the Benji in the hero. */
+.bgwin {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 270px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(18, 17, 24, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.8);
+}
+.bgwin-bar { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; background: rgba(255, 255, 255, 0.04); }
+.bgwin-bar i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, 0.18); }
+.bgwin-bar span { margin-left: auto; margin-right: auto; font: 500 10.5px/1 var(--sans); color: rgba(255, 255, 255, 0.4); }
+.bgwin pre { margin: 0; padding: 14px 16px 40px; font: 400 12px/1.75 var(--mono); color: #b7b0d6; white-space: pre; overflow: hidden; }
+.bgwin .p { color: #8ff0c4; }
+.bgwin .ok { color: #7fd8a4; }
