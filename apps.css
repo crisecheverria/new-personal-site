@@ -261,7 +261,8 @@ pre.block .k { color: var(--accent); }
 /* ── Screenshots ─────────────────────────────────────────────────────── */
 
 .shot { margin: 40px 0 0; }
-.shot img {
+.shot img,
+.shot video {
   width: 100%;
   height: auto;
   border-radius: 14px;
