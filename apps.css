@@ -258,35 +258,17 @@ pre.block .k { color: var(--accent); }
 .keys dt { order: 2; margin: 0; }
 .keys dd { order: 1; margin: 0; }
 
-/* ── Placeholders for real screenshots and videos still to come ─────────── */
+/* ── Screenshots ─────────────────────────────────────────────────────── */
 
-.placeholder {
-  position: relative;
-  display: grid;
-  place-items: center;
-  margin: 48px 0 0;
-  aspect-ratio: 16 / 10;
-  border-radius: 18px;
-  border: 1.5px dashed var(--line-strong);
-  background:
-    repeating-linear-gradient(135deg, transparent 0 14px, rgba(243, 239, 230, 0.025) 14px 15px),
-    var(--bg-raise);
-  text-align: center;
-  padding: 24px;
+.shot { margin: 40px 0 0; }
+.shot img {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid var(--line, rgba(127, 127, 127, 0.25));
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.45);
 }
-.placeholder.wide { aspect-ratio: 16 / 9; }
-.placeholder .tag {
-  display: inline-block;
-  margin-bottom: 10px;
-  padding: 5px 10px;
-  border-radius: 6px;
-  background: #ffd27a;
-  color: #0b0b0d;
-  font: 600 11px/1 var(--mono);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-.placeholder p { max-width: 46ch; margin: 0 auto; font-size: 15px; color: var(--muted); }
+.shot figcaption { margin-top: 12px; font-size: 15px; color: var(--muted); text-align: center; }
 
 /* ── Closing download band, FAQ, footer ──────────────────────────────────── */
 
