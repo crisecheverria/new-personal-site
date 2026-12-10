@@ -127,10 +127,17 @@ test result: <span class="ok">ok</span>. 38 passed; 0 failed</pre>
           <li><h3>Your editor</h3><p>With Neovim open in the terminal, or VS Code with the Claude Code extension, it sees the file you're in, your selection and the errors, and can open a file at a line.</p></li>
           <li><h3>Your screen</h3><p>It can take a picture of its window, a design in Figma say, and asks you each time first. In Figma it also reads your selection through Figma's own tools when they're on.</p></li>
           <li><h3>Word documents</h3><p>Reads, creates and edits <code>.docx</code> files. Changes are made in place, so the rest keeps its styles, comments and tracked changes.</p></li>
+          <li><h3>Your English</h3><p>Select text in any app, a Slack message or a mail, and press <kbd>⌃⌥E</kbd>: it comes back corrected in its place, in your own voice. A bubble under the notch shows what changed, so you learn as you go. No Benji needs to sit there.</p></li>
           <li><h3>Reminders</h3><p>"Remind me to send the invoice at five." Todos go into Apple Reminders, on your Mac and your phone.</p></li>
           <li><h3>Your connectors</h3><p>Google Docs, Drive, Gmail, Slack, Jira: the connectors on your Claude account work too.</p></li>
           <li><h3>Earlier sessions</h3><p>It finds your earlier Claude sessions on this Mac when you refer to other work.</p></li>
         </ul>
+        <!-- Fix my English video: benji/img/benji-english.mp4 and .webp, once recorded
+        <figure class="shot">
+          <video src="img/benji-english.mp4" poster="img/benji-english.webp" width="1600" height="1000" autoplay muted loop playsinline preload="metadata" aria-label="A Slack message with mistakes is selected; Control-Option-E puts it back corrected, and a bubble under the notch shows the words that changed."></video>
+          <figcaption>Fix my English in Slack: select, <kbd>⌃⌥E</kbd>, done.</figcaption>
+        </figure>
+        -->
         </div>
       </div>
     </section>
@@ -188,6 +195,7 @@ test result: <span class="ok">ok</span>. 38 passed; 0 failed</pre>
         <details><summary>Do I need an API key?</summary><p>No. Benji asks Claude through Claude Code, using the login you already have.</p></details>
         <details><summary>My Mac has no notch.</summary><p>Then home is an icon in the menu bar, among the other apps'. Click it for the box, or press and drag to carry a Benji out.</p></details>
         <details><summary>Can it see my screen?</summary><p>Only the window it sits on, and only when you say yes: it asks before each picture, unless you chose YOLO mode.</p></details>
+        <details><summary>Where does Fix my English send my text?</summary><p>Only to Claude, through your own Claude Code login, the text you selected and nothing else. Benji copies it with ⌘C, pastes the fix with ⌘V and puts your clipboard back as it was. Change the keys with <code>fix-english-key</code> in Benji's config, or turn it off.</p></details>
         <details><summary>Which Macs does it run on?</summary><p>Macs with Apple Silicon (M1 or newer) on macOS 13 or later.</p></details>
       </div>
     </section>
