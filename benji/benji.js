@@ -25,19 +25,20 @@
     svg.append(el('path', { d: f.body, fill: f.color }));
     for (const [d, c] of f.marks) svg.append(el('path', { d, fill: c }));
     const eyes = el('g', { class: 'eyes' });
+    const eye = f.eye || '#151515';
     const { x, y, spacing, scale } = f.eyes;
     const w = EYE_W * scale, h = EYE_H * scale;
     for (const side of [-1, 1]) {
       const cx = x + (side * spacing) / 2;
       if (mood === 'done') {
         const r = Math.min(w * 1.1, spacing * 0.36);
-        eyes.append(el('path', { d: `M${cx - r} ${y + r * 0.4} A${r} ${r} 0 0 1 ${cx + r} ${y + r * 0.4}`, fill: 'none', stroke: '#151515', 'stroke-width': Math.min(w * 0.7, r * 0.6), 'stroke-linecap': 'round' }));
+        eyes.append(el('path', { d: `M${cx - r} ${y + r * 0.4} A${r} ${r} 0 0 1 ${cx + r} ${y + r * 0.4}`, fill: 'none', stroke: eye, 'stroke-width': Math.min(w * 0.7, r * 0.6), 'stroke-linecap': 'round' }));
       } else if (mood === 'failed') {
         const r = Math.min(w * 0.95, spacing * 0.3);
-        eyes.append(el('path', { d: `M${cx - r} ${y - r}L${cx + r} ${y + r}M${cx + r} ${y - r}L${cx - r} ${y + r}`, stroke: '#151515', 'stroke-width': Math.min(w * 0.55, r * 0.55), 'stroke-linecap': 'round' }));
+        eyes.append(el('path', { d: `M${cx - r} ${y - r}L${cx + r} ${y + r}M${cx + r} ${y - r}L${cx - r} ${y + r}`, stroke: eye, 'stroke-width': Math.min(w * 0.55, r * 0.55), 'stroke-linecap': 'round' }));
       } else {
         const open = mood === 'waiting' ? h * 0.5 : h;
-        eyes.append(el('rect', { class: 'eye', x: cx - w / 2, y: y - open / 2, width: w, height: open, rx: w / 2, fill: '#151515' }));
+        eyes.append(el('rect', { class: 'eye', x: cx - w / 2, y: y - open / 2, width: w, height: open, rx: w / 2, fill: eye }));
       }
     }
     svg.append(eyes);
