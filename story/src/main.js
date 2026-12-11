@@ -186,20 +186,27 @@ function start(renderer) {
   sun.shadow.bias = -0.0004;
   scene.add(hemi, sun, sun.target);
 
-  // The sky also lights the scene: render it into an environment map that
-  // follows the palette.
+  // The sky also lights the scene: render it into an environment map. Each
+  // palette's map is made once and kept (making one takes ~40 draws, far too
+  // many to redo while scrolling on a phone). The map swaps mid-transition,
+  // where the haze is thickest; the light's strength still blends smoothly.
   const pmrem = new THREE.PMREMGenerator(renderer);
   const envScene = new THREE.Scene();
-  envScene.add(new THREE.Mesh(new THREE.SphereGeometry(50, 48, 24), skyMat));
-  let envRT = null;
-  let envKey = '';
-  function updateEnvironment(key) {
-    if (key === envKey) return;
-    envKey = key;
-    const next = pmrem.fromScene(envScene, 0, 0.1, 100);
-    scene.environment = next.texture;
-    envRT?.dispose();
-    envRT = next;
+  const envMat = skyMat.clone();
+  envScene.add(new THREE.Mesh(new THREE.SphereGeometry(50, 48, 24), envMat));
+  const envMaps = {};
+  function envMap(name) {
+    if (!envMaps[name]) {
+      const p = PALETTES[name];
+      const u = envMat.uniforms;
+      u.top.value.copy(p.skyTop);
+      u.bottom.value.copy(p.skyBottom);
+      u.sunDir.value.copy(p.sunDir);
+      u.sunColor.value.copy(p.sun);
+      u.glow.value = p.glow;
+      envMaps[name] = pmrem.fromScene(envScene, 0, 0.1, 100).texture;
+    }
+    return envMaps[name];
   }
 
   // Scenes are built one at a time: the one on screen first, so the page
@@ -236,6 +243,11 @@ function start(renderer) {
     // the swap to the next scene happens where the haze is thickest.
     w.range = [next.from - 0.5, next.to + 0.5];
     scene.add(w.group);
+    // Compile its shaders now, in the background, rather than in the first
+    // frame it shows, which would freeze the scroll on a phone.
+    w.group.visible = true;
+    renderer.compileAsync(w.group, camera, scene).catch(() => {});
+    w.group.visible = false;
     worlds.push(w);
     if (w.overlay) overlays.push({ ...w.overlay, baseWidth: w.overlay.el.offsetWidth || 1, shown: false });
     for (const [key, p] of Object.entries(w.pins || {})) {
@@ -355,7 +367,8 @@ function start(renderer) {
     skyMat.uniforms.sunDir.value.copy(palette.sunDir);
     skyMat.uniforms.sunColor.value.copy(palette.sun);
     skyMat.uniforms.glow.value = palette.glow;
-    updateEnvironment(f.toFixed(2));
+    const envName = e < 0.5 ? a.palette : b.palette;
+    if (scene.environment !== envMaps[envName]) scene.environment = envMap(envName);
     scene.environmentIntensity = palette.env;
     scene.fog.color.copy(palette.fog);
     // A brief haze between chapters; scenes swap while it is thick.
@@ -427,7 +440,12 @@ function start(renderer) {
       started = true;
       document.documentElement.classList.add('ready');
       performance.mark('scene-ready');
-      const more = () => { if (buildNearest(f)) setTimeout(more, 90); };
+      // Then make the other palettes' light maps, so no transition waits on one.
+      const more = () => {
+        if (buildNearest(f)) return setTimeout(more, 90);
+        const name = Object.keys(PALETTES).find((n) => !envMaps[n]);
+        if (name) { envMap(name); setTimeout(more, 90); }
+      };
       setTimeout(more, 250);
     }
   }
