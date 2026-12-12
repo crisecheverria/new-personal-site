@@ -144,3 +144,8 @@
 .bgwin pre { margin: 0; padding: 14px 16px 40px; font: 400 12px/1.75 var(--mono); color: #b7b0d6; white-space: pre; overflow: hidden; }
 .bgwin .p { color: #8ff0c4; }
 .bgwin .ok { color: #7fd8a4; }
+
+/* Where your text goes: green for this Mac, amber for Anthropic, as in Settings. */
+.tiles.where { margin: 40px 0; }
+.tiles.where .tile:first-child .k { color: #4cd964; }
+.tiles.where .tile:last-child .k { color: #ffb340; }

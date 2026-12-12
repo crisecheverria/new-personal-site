@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Benji — Claude in your Mac's notch</title>
-  <meta name="description" content="Benji is a small Mac app: creatures that live in the notch, each with a Claude session of its own. Drag one onto a terminal, VS Code or Figma window and ask it for something there." />
+  <meta name="description" content="Benji is a small Mac app: creatures that live in the notch, each with a Claude session of its own, and free helpers that stay on your Mac: fix your English, Quick Ask, translate, mail summaries." />
   <meta property="og:title" content="Benji — Claude in your Mac's notch" />
   <meta property="og:description" content="Little creatures in the notch, each with a Claude session of its own. Drag one onto the window you're working in and ask." />
   <meta property="og:type" content="website" />
@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../apps.css?v=1" />
-  <link rel="stylesheet" href="benji.css?v=1" />
+  <link rel="stylesheet" href="benji.css?v=2" />
 </head>
 <body data-releases="crisecheverria/benji-releases" data-dmg="Benji.dmg">
   <div class="grain" aria-hidden="true"></div>
@@ -25,6 +25,7 @@
     <nav aria-label="Sections">
       <a href="#how">How it works</a>
       <a href="#can">What it can do</a>
+      <a href="#private">Private</a>
       <a href="#faces">Faces</a>
       <a href="#install">Install</a>
       <a class="button primary" href="https://github.com/crisecheverria/benji-releases/releases/latest/download/Benji.dmg">Download</a>
@@ -62,6 +63,7 @@ test result: <span class="ok">ok</span>. 38 passed; 0 failed</pre>
         <h1>Benji</h1>
         <p class="lede">A little creature in your notch <em>with a Claude session of its own.</em></p>
         <p class="hero-sub">Drag a Benji onto the window you're working in, click it and ask. It works in that window's folder, and its face tells you how it's going, so you can get on with something else.</p>
+        <p class="hero-sub">And free helpers that stay on your Mac: fix your English, ask a quick question, translate, sum up a mail.</p>
         <p class="actions">
           <a class="button primary" href="https://github.com/crisecheverria/benji-releases/releases/latest/download/Benji.dmg">
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5 12 7.5M3 14h10"/></svg>
@@ -69,7 +71,7 @@ test result: <span class="ok">ok</span>. 38 passed; 0 failed</pre>
           </a>
           <a class="button" href="#how">How it works</a>
         </p>
-        <p class="req"><span data-version hidden></span>macOS 13 or later · Apple Silicon · needs <a href="https://claude.com/claude-code" target="_blank" rel="noopener">Claude Code</a></p>
+        <p class="req"><span data-version hidden></span>macOS 13 or later · Apple Silicon · <a href="https://claude.com/claude-code" target="_blank" rel="noopener">Claude Code</a> for chats</p>
       </div>
     </section>
 
@@ -127,7 +129,6 @@ test result: <span class="ok">ok</span>. 38 passed; 0 failed</pre>
           <li><h3>Your editor</h3><p>With Neovim open in the terminal, or VS Code with the Claude Code extension, it sees the file you're in, your selection and the errors, and can open a file at a line.</p></li>
           <li><h3>Your screen</h3><p>It can take a picture of its window, a design in Figma say, and asks you each time first. In Figma it also reads your selection through Figma's own tools when they're on.</p></li>
           <li><h3>Word documents</h3><p>Reads, creates and edits <code>.docx</code> files. Changes are made in place, so the rest keeps its styles, comments and tracked changes.</p></li>
-          <li><h3>Your English</h3><p>Select text in any app, a Slack message or a mail, and press <kbd>⌃⌥E</kbd>: it comes back corrected in its place, in your own voice. A bubble under the notch shows what changed, so you learn as you go. No Benji needs to sit there.</p></li>
           <li><h3>Reminders</h3><p>"Remind me to send the invoice at five." Todos go into Apple Reminders, on your Mac and your phone.</p></li>
           <li><h3>Your connectors</h3><p>Google Docs, Drive, Gmail, Slack, Jira: the connectors on your Claude account work too.</p></li>
           <li><h3>Earlier sessions</h3><p>It finds your earlier Claude sessions on this Mac when you refer to other work.</p></li>
@@ -142,8 +143,31 @@ test result: <span class="ok">ok</span>. 38 passed; 0 failed</pre>
       </div>
     </section>
 
+    <section class="chapter" id="private">
+      <p class="label"><b>04</b>Private by default</p>
+      <div class="reveal">
+        <h2>Helpers that stay <em>on your Mac.</em></h2>
+        <p class="intro">Press the keys anywhere, no Benji needs to sit there. A free model on your Mac does the work: no account, works offline, and nothing leaves the Mac.</p>
+        <ul class="rows">
+          <li><h3>Fix my English <kbd>⌃⌥E</kbd></h3><p>Select text in any app, a Slack message or a mail: it comes back corrected in its place, in your own voice. A bubble under the notch shows what changed, so you learn as you go.</p></li>
+          <li><h3>Quick Ask <kbd>⌃⌥A</kbd></h3><p>"Remind me to send the invoice at five", "what do I have tomorrow?" It adds to and reads Apple Reminders and reads your calendar, in a couple of seconds.</p></li>
+          <li><h3>Translate <kbd>⌃⌥T</kbd></h3><p>Select text and press the keys: Apple's own translation puts it in English, or English into your other language, ready for <kbd>⌘V</kbd>. For reading and for writing. Needs macOS 26.</p></li>
+          <li><h3>Sum up a mail <kbd>⌃⌥S</kbd></h3><p>Select a message in Mail: a line or two on what it's about, with its dates, and what it asks of you. Works on selected text in any app too.</p></li>
+        </ul>
+        <div class="tiles where">
+          <div class="tile"><span class="k">On this Mac · the default</span><h3>The helpers</h3><p>Fix my English, Quick Ask, Translate and mail summaries. Settings shows each one in green.</p></div>
+          <div class="tile"><span class="k">Sent to Anthropic</span><h3>Benji's chats</h3><p>The Claude sessions you drag onto windows, and Fix my English only if you choose Claude Haiku for it. Shown in amber.</p></div>
+        </div>
+        <ul class="rows">
+          <li><h3>A model that fits your Mac</h3><p>Benji looks at your Mac's memory and disk and suggests a size: Qwen3.5-9B on Macs with 16 GB or more, a smaller one on others, a bigger one if you want it. One download, from the welcome window or Settings.</p></li>
+          <li><h3>Or a model you already run</h3><p>Ollama, LM Studio or another server on your Mac: point Benji at it with one line, <code>local-model = http://localhost:11434/v1 qwen3.5:9b</code>.</p></li>
+          <li><h3>Its tools for any agent</h3><p>Claude Code, Codex, Cursor or an agent on a local model can read your calendar and Reminders through Benji, over MCP. Read-only unless you say otherwise. Settings › Connect another agent has the line to paste.</p></li>
+        </ul>
+      </div>
+    </section>
+
     <section class="chapter" id="modes">
-      <p class="label"><b>04</b>You decide</p>
+      <p class="label"><b>05</b>You decide</p>
       <div class="reveal">
         <h2>As careful <em>as you want.</em></h2>
         <p class="intro">Each Benji has a mode: what its session may do without asking. A new Benji asks first. Right-click it › Mode to change it, even while it works, or set <code>assistant-mode</code> for where every new one starts.</p>
@@ -162,7 +186,7 @@ test result: <span class="ok">ok</span>. 38 passed; 0 failed</pre>
     </section>
 
     <section class="chapter" id="faces">
-      <p class="label"><b>05</b>Faces</p>
+      <p class="label"><b>06</b>Faces</p>
       <div class="reveal">
         <h2>Pick <em>a face.</em></h2>
         <p class="intro">Fox, bear, cat, ghost, rocket and the rest of the <a href="https://github.com/DominikScholz/open-bot-avatar" target="_blank" rel="noopener">Open Bot Avatar</a> gallery, and for Christmas a tree, a snowman, a gingerbread man, a Santa hat and a present, with snow falling in their box. Choose one for every Benji in Settings, or give each its own. Click one here to put it in the notch above.</p>
@@ -171,12 +195,12 @@ test result: <span class="ok">ok</span>. 38 passed; 0 failed</pre>
     </section>
 
     <section class="chapter" id="install">
-      <p class="label"><b>06</b>Install</p>
+      <p class="label"><b>07</b>Install</p>
       <div class="reveal">
         <h2>Three steps, <em>then drag.</em></h2>
         <ol class="steps">
-          <li><h3>Install Claude Code</h3><p>Benji runs <a href="https://claude.com/claude-code" target="_blank" rel="noopener">Claude Code</a> with the account you sign in to it with. No API key to paste.</p></li>
-          <li><h3>Download Benji</h3><p>Open <code>Benji.dmg</code> and drag Benji into Applications. It updates itself from then on.</p></li>
+          <li><h3>Download Benji</h3><p>Open <code>Benji.dmg</code> and drag Benji into Applications. It updates itself from then on. The welcome window suggests the free model for your Mac, one click to get it.</p></li>
+          <li><h3>Install Claude Code, for chats</h3><p>Benji's chats run <a href="https://claude.com/claude-code" target="_blank" rel="noopener">Claude Code</a> with the account you sign in to it with. No API key to paste. The helpers don't need it.</p></li>
           <li><h3>Allow what you use</h3><p>On first launch, Benji shows the two things only you can turn on, each with a button to its switch: typing into your terminal (Accessibility; not needed in kitty, Rex or Titan) and pictures of a window (Screen Recording). They're in Settings too.</p></li>
         </ol>
         <p class="note">With <a href="/titan/">Titan</a> installed, Benji sits on Titan's windows too and starts sessions the way Titan's settings say. Benji's own settings are in <code>~/.config/benji/config</code>.</p>
@@ -189,13 +213,15 @@ test result: <span class="ok">ok</span>. 38 passed; 0 failed</pre>
     </section>
 
     <section class="chapter" id="faq">
-      <p class="label"><b>07</b>Questions</p>
+      <p class="label"><b>08</b>Questions</p>
       <div class="faq reveal">
         <details><summary>Do I need Titan?</summary><p>No. Benji works on its own. With Titan installed it also sits on Titan's windows and reads Titan's settings.</p></details>
-        <details><summary>Do I need an API key?</summary><p>No. Benji asks Claude through Claude Code, using the login you already have.</p></details>
-        <details><summary>My Mac has no notch.</summary><p>Then home is an icon in the menu bar, among the other apps'. Click it for the box, or press and drag to carry a Benji out.</p></details>
+        <details><summary>Do I need an API key?</summary><p>No. Benji's chats go through Claude Code, using the login you already have. The helpers need no account at all.</p></details>
+        <details><summary>Where do I find Settings?</summary><p>Benji's face in the menu bar, beside the clock: click it for Settings, Quick Ask, Check for Updates and Quit. A dot on it means a Benji needs you, finished or failed. If you don't see it, click the « in your menu bar. <code>menu-bar-icon = off</code> takes it away.</p></details>
+        <details><summary>My Mac has no notch.</summary><p>Then home is a Benji in the menu bar, among the other apps'. Click it for the box, or press and drag to carry it out.</p></details>
         <details><summary>Can it see my screen?</summary><p>Only the window it sits on, and only when you say yes: it asks before each picture, unless you chose YOLO mode.</p></details>
-        <details><summary>Where does Fix my English send my text?</summary><p>Only to Claude, through your own Claude Code login, the text you selected and nothing else. Benji copies it with ⌘C, pastes the fix with ⌘V and puts your clipboard back as it was. Change the keys with <code>fix-english-key</code> in Benji's config, or turn it off.</p></details>
+        <details><summary>Where does my text go?</summary><p>Fix my English, Quick Ask, Translate and mail summaries stay on your Mac. Mail never goes to Claude. Only Benji's chats go to Anthropic, and Fix my English if you choose Claude Haiku for it. Nothing falls back to Claude on its own, and each bubble says where it ran. Settings starts with this list.</p></details>
+        <details><summary>Which Mac do I need for the free model?</summary><p>Any Apple Silicon Mac runs the small one (2.7 GB, 8 GB of memory). With 16 GB the 9B gives better answers; with 32 GB there's a bigger one too. Settings says which fits yours and why.</p></details>
         <details><summary>Which Macs does it run on?</summary><p>Macs with Apple Silicon (M1 or newer) on macOS 13 or later.</p></details>
       </div>
     </section>
@@ -211,7 +237,7 @@ test result: <span class="ok">ok</span>. 38 passed; 0 failed</pre>
           Download Benji
         </a>
       </p>
-      <p class="req"><span data-version hidden></span>macOS 13 or later · Apple Silicon · needs Claude Code</p>
+      <p class="req"><span data-version hidden></span>macOS 13 or later · Apple Silicon · Claude Code for chats</p>
     </section>
   </main>
 
