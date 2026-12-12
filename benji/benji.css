@@ -149,3 +149,10 @@
 .tiles.where { margin: 40px 0; }
 .tiles.where .tile:first-child .k { color: #4cd964; }
 .tiles.where .tile:last-child .k { color: #ffb340; }
+
+/* Phones: a long line of code (a URL, the config sample) mustn't stretch
+   its section past the screen. The column may shrink; inline code breaks
+   anywhere; a code block scrolls in its own box. */
+.chapter > * { min-width: 0; }
+.rows code, .tile code, .intro code { overflow-wrap: anywhere; white-space: normal; }
+pre.block { max-width: 100%; overflow-x: auto; }
