@@ -2,7 +2,19 @@
 // brings the page's Benjis to life: they blink, look at the pointer, and the
 // gallery puts a new face in the notch.
 (() => {
-  const FACES = window.BENJI_FACES || [];
+  // The Christmas faces show in November and December only, as in the app.
+  const CHRISTMAS = ['christmas-tree', 'snowman', 'gingerbread', 'santa-hat', 'present'];
+  const season = [10, 11].includes(new Date().getMonth());
+  const FACES = (window.BENJI_FACES || []).filter((f) => season || !CHRISTMAS.includes(f.id));
+  if (!season) {
+    // Out of season the Christmas faces on the page wear others, and the
+    // words about them hide.
+    const others = ['cat', 'bear', 'ghost', 'rocket', 'bunny'];
+    document.querySelectorAll('[data-face]').forEach((host) => {
+      if (CHRISTMAS.includes(host.dataset.face)) host.dataset.face = others.shift() || 'fox';
+    });
+    document.querySelectorAll('[data-season="christmas"]').forEach((n) => n.remove());
+  }
   const byId = Object.fromEntries(FACES.map((f) => [f.id, f]));
   const NS = 'http://www.w3.org/2000/svg';
   // The eye pill's size at scale 1, as avatar.rs draws it.
