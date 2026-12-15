@@ -85,7 +85,7 @@
       b.addEventListener('click', () => {
         gallery.querySelectorAll('.pick').forEach((p) => p.classList.toggle('on', p === b));
         if (!notch) return;
-        notch.replaceChildren(face(f.id, { status: 'working' }));
+        notch.replaceChildren(face(f.id));
         notch.classList.remove('hop');
         void notch.offsetWidth;
         notch.classList.add('hop');
@@ -93,7 +93,24 @@
       gallery.append(b);
     }
   }
-  if (notch) notch.replaceChildren(face('fox', { status: 'working' }));
+  if (notch) notch.replaceChildren(face('fox'));
+
+  // The film plays the fallback clip until its own file is there; a clip
+  // whose file isn't there yet is left out of the page.
+  const missing = (v, then) => {
+    if (v.error || v.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) then();
+    else v.addEventListener('error', then, { once: true });
+  };
+  const film = document.getElementById('film');
+  if (film) missing(film, () => {
+    film.poster = film.dataset.fallbackPoster;
+    film.src = film.dataset.fallback;
+    film.play().catch(() => {});
+  });
+  document.querySelectorAll('video[data-clip]').forEach((v) => missing(v, () => v.closest('figure').remove()));
+  // Videos play while seen, and rest off screen.
+  const io = new IntersectionObserver((seen) => seen.forEach((e) => (e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause())), { threshold: 0.25 });
+  document.querySelectorAll('video').forEach((v) => io.observe(v));
 
   if (reduced) return;
 

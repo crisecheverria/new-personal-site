@@ -156,3 +156,26 @@
 .chapter > * { min-width: 0; }
 .rows code, .tile code, .intro code { overflow-wrap: anywhere; white-space: normal; }
 pre.block { max-width: 100%; overflow-x: auto; }
+
+/* Video first: the film, then a clip per thing Benji does, a line each. */
+.film-hero { padding: 120px 24px 40px; max-width: 1180px; margin: 0 auto; text-align: center; }
+.film-head { display: flex; flex-direction: column; align-items: center; }
+.film-face { width: 76px; height: 76px; margin-bottom: 18px; }
+.film-face.hop { animation: hop 600ms var(--ease-out); }
+.film-hero h1 { margin: 0; font: 400 clamp(64px, 10vw, 128px)/0.95 var(--serif); letter-spacing: -0.02em; }
+.film-hero .lede { margin: 14px auto 0; max-width: 30ch; }
+.film { position: relative; margin: 56px auto 0; border-radius: 22px; overflow: hidden; border: 1px solid var(--line-strong); background: #000; box-shadow: 0 40px 120px -40px rgba(120, 170, 255, 0.35); }
+.film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.center { justify-content: center; text-align: center; }
+.film-hero .actions { margin-top: 40px; }
+
+.scenes { max-width: 1180px; margin: 40px auto 120px; padding: 0 24px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 56px 32px; }
+.clip { margin: 0; }
+.clip video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 16px; border: 1px solid var(--line); background: #000; }
+.clip figcaption { margin-top: 16px; font: 400 26px/1.15 var(--serif); color: var(--ink); }
+.clip figcaption em { color: var(--accent); }
+.clip kbd, .steps kbd { font: 500 13px/1 var(--mono); padding: 4px 7px; margin-right: 6px; border-radius: 6px; border: 1px solid var(--line-strong); vertical-align: 4px; color: var(--muted); }
+@media (max-width: 760px) { .scenes { grid-template-columns: 1fr; gap: 40px; } .film-hero { padding-top: 96px; } }
+
+.tiles.three { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 760px) { .tiles.three { grid-template-columns: 1fr; } }
