@@ -179,3 +179,6 @@ pre.block { max-width: 100%; overflow-x: auto; }
 
 .tiles.three { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 760px) { .tiles.three { grid-template-columns: 1fr; } }
+.scenes.work { margin-top: -40px; }
+.scenes-title { grid-column: 1 / -1; margin: 0 0 -24px; font: 400 clamp(36px, 5vw, 56px)/1 var(--serif); }
+.scenes-title em { font-style: italic; color: var(--accent); }
