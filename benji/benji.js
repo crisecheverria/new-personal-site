@@ -3,15 +3,14 @@
 // gallery puts a new face in the notch.
 (() => {
   // The Christmas faces show in November and December only, as in the app.
-  const CHRISTMAS = ['christmas-tree', 'snowman', 'gingerbread', 'santa-hat', 'present'];
+  const CHRISTMAS = ['santa-hat', 'present'];
   const season = [10, 11].includes(new Date().getMonth());
   const FACES = (window.BENJI_FACES || []).filter((f) => season || !CHRISTMAS.includes(f.id));
   if (!season) {
-    // Out of season the Christmas faces on the page wear others, and the
-    // words about them hide.
-    const others = ['cat', 'bear', 'ghost', 'rocket', 'bunny'];
+    // Out of season the Christmas faces leave the page, and the words
+    // about them hide.
     document.querySelectorAll('[data-face]').forEach((host) => {
-      if (CHRISTMAS.includes(host.dataset.face)) host.dataset.face = others.shift() || 'fox';
+      if (CHRISTMAS.includes(host.dataset.face)) host.remove();
     });
     document.querySelectorAll('[data-season="christmas"]').forEach((n) => n.remove());
   }
