@@ -97,7 +97,9 @@
   // The film plays the fallback clip until its own file is there; a clip
   // whose file isn't there yet is left out of the page.
   const missing = (v, then) => {
-    if (v.error || v.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) then();
+    // Only v.error: networkState is NO_SOURCE for a moment on every video,
+    // before it starts loading.
+    if (v.error) then();
     else v.addEventListener('error', then, { once: true });
   };
   const film = document.getElementById('film');
