@@ -165,7 +165,7 @@ pre.block { max-width: 100%; overflow-x: auto; }
 .film-hero h1 { margin: 0; font: 400 clamp(64px, 10vw, 128px)/0.95 var(--serif); letter-spacing: -0.02em; }
 .film-hero .lede { margin: 14px auto 0; max-width: 30ch; }
 .film { position: relative; margin: 56px auto 0; border-radius: 22px; overflow: hidden; border: 1px solid var(--line-strong); background: #000; box-shadow: 0 40px 120px -40px rgba(120, 170, 255, 0.35); }
-.film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.film video { display: block; width: 100%; height: auto; aspect-ratio: 1600 / 1074; object-fit: cover; }
 .center { justify-content: center; text-align: center; }
 .film-hero .actions { margin-top: 40px; }
 
