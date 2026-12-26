@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Benji — a helper in your Mac's notch</title>
-  <meta name="description" content="Benji lives in your Mac's notch. Ask it anything: it adds events, sends texts, fixes your English and builds things, with a free model on your Mac or Claude." />
-  <meta property="og:title" content="Benji — a helper in your Mac's notch" />
-  <meta property="og:description" content="Ask it anything. It checks with you, then does it. Free, on your Mac, or with Claude." />
+  <title>Benji — a helper for your Mac, and for Omarchy</title>
+  <meta name="description" content="Benji lives in your Mac's notch, or in Omarchy's bar. Ask it anything, with a free model on your computer or Claude." />
+  <meta property="og:title" content="Benji — a helper for your Mac, and for Omarchy" />
+  <meta property="og:description" content="Ask it anything. Free, on your computer, or with Claude. For macOS and Omarchy." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://cristianecheverria.com/benji/" />
   <meta name="theme-color" content="#0b0b0d" />
@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../apps.css?v=1" />
-  <link rel="stylesheet" href="benji.css?v=4" />
+  <link rel="stylesheet" href="benji.css?v=5" />
 </head>
 <body data-releases="crisecheverria/benji-releases" data-dmg="Benji.dmg">
   <div class="grain" aria-hidden="true"></div>
@@ -27,6 +27,7 @@
       <a href="#see">What it does</a>
       <a href="#faces">Faces</a>
       <a href="#install">Install</a>
+      <a href="#omarchy">Omarchy</a>
       <a class="button primary" href="https://github.com/crisecheverria/benji-releases/releases/latest/download/Benji.dmg">Download</a>
     </nav>
   </header>
@@ -50,6 +51,7 @@
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5 12 7.5M3 14h10"/></svg>
           Download for macOS
         </a>
+        <a class="button" href="#omarchy">Get it for Omarchy</a>
       </p>
       <p class="req center"><span data-version hidden></span>Free · macOS 13 or later · Apple Silicon</p>
     </section>
@@ -114,7 +116,7 @@
     <section class="chapter" id="install">
       <p class="label"><b>03</b>Install</p>
       <div class="reveal">
-        <h2>Two steps, <em>then ask.</em></h2>
+        <h2>On a Mac, <em>two steps.</em></h2>
         <ol class="steps">
           <li><h3>Download Benji</h3><p>Drag it into Applications. It updates itself.</p></li>
           <li><h3>Press <kbd>⌥⌘A</kbd></h3><p>The welcome gets the free model for your Mac in a click.</p></li>
@@ -123,11 +125,40 @@
       </div>
     </section>
 
+    <!-- The package is on its own release, tagged `omarchy`, never the
+         "latest" one: the Mac's download and updates follow that. -->
+    <section class="chapter" id="omarchy">
+      <p class="label"><b>04</b>Omarchy</p>
+      <div class="reveal">
+        <h2>New: <em>on Omarchy.</em></h2>
+        <p class="intro">Benji sits in the bar. Click its icon and ask, with the free model or Claude.</p>
+        <pre class="block" tabindex="0" aria-label="Commands to install Benji on Omarchy"><span class="c"># Download it, then install it</span>
+curl -LO https://github.com/crisecheverria/benji-releases/releases/download/omarchy/benji-x86_64.pkg.tar.zst
+sudo pacman -U benji-x86_64.pkg.tar.zst</pre>
+        <p class="actions">
+          <a class="button primary" href="https://github.com/crisecheverria/benji-releases/releases/download/omarchy/benji-x86_64.pkg.tar.zst">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5 12 7.5M3 14h10"/></svg>
+            Download for Omarchy
+          </a>
+        </p>
+        <p class="req">Free · Omarchy on Intel or AMD (x86_64)</p>
+        <ol class="steps omarchy-steps">
+          <li><h3>Open Benji</h3><p>It’s in the app launcher. Its icon may start behind the arrow in the bar.</p></li>
+          <li><h3>Give it a key</h3><p>The line below makes Super+Alt+A ask Benji from anywhere.</p></li>
+          <li><h3>Talk, or ask about your mail</h3><p>Talking uses Superwhisper. For mail, connect yours in Settings › Free model.</p></li>
+        </ol>
+        <pre class="block omarchy-key" tabindex="0" aria-label="Line that gives Benji a key"><span class="c">-- in ~/.config/hypr/bindings.lua</span>
+o.bind("SUPER + ALT + A", "Ask Benji", "titan-assistant quick-ask")</pre>
+        <p class="note">On a Mac only, for now: pointing, sitting on windows, Fix my English, Translate, and calendar, reminders and texts. To update, run the two commands again. Without a graphics card the free model can take minutes to answer; Claude is quicker.</p>
+      </div>
+    </section>
+
     <section class="chapter" id="faq">
-      <p class="label"><b>04</b>Questions</p>
+      <p class="label"><b>05</b>Questions</p>
       <div class="faq reveal">
         <details><summary>Which Mac do I need?</summary><p>Apple Silicon (M1 or newer), macOS 13 or later. 8 GB runs the small model; 16 GB the better one; 32 GB a big one.</p></details>
-        <details><summary>Where does my text go?</summary><p>With the free model, nowhere: it stays on your Mac. Only what you send with the Claude switch goes to Anthropic, and Settings lists it.</p></details>
+        <details><summary>Does it run on Linux?</summary><p>Yes, on <a href="#omarchy">Omarchy</a>. Other Arch systems with Hyprland may work, but haven’t been tried.</p></details>
+        <details><summary>Where does my text go?</summary><p>With the free model, nowhere: it stays on your computer. Only what you send with the Claude switch goes to Anthropic, and Settings lists it.</p></details>
         <details><summary>My Mac has no notch.</summary><p>Benji lives in the menu bar instead. Click it for the menu, drag it onto a window.</p></details>
         <details><summary>Do I need Titan?</summary><p>No. With <a href="/titan/">Titan</a>, Benji sits on its windows too.</p></details>
       </div>
@@ -141,8 +172,9 @@
       <p class="actions">
         <a class="button primary" href="https://github.com/crisecheverria/benji-releases/releases/latest/download/Benji.dmg">
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5 12 7.5M3 14h10"/></svg>
-          Download Benji
+          Download for macOS
         </a>
+        <a class="button" href="#omarchy">Get it for Omarchy</a>
       </p>
       <p class="req"><span data-version hidden></span>Free · macOS 13 or later · Apple Silicon</p>
     </section>
@@ -155,6 +187,6 @@
 
   <script src="faces-data.js?v=3"></script>
   <script src="benji.js?v=6"></script>
-  <script src="../apps.js?v=1"></script>
+  <script src="../apps.js?v=2"></script>
 </body>
 </html>

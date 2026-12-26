@@ -182,3 +182,8 @@ pre.block { max-width: 100%; overflow-x: auto; }
 .scenes.work { margin-top: -40px; }
 .scenes-title { grid-column: 1 / -1; margin: 0 0 -24px; font: 400 clamp(36px, 5vw, 56px)/1 var(--serif); }
 .scenes-title em { font-style: italic; color: var(--accent); }
+
+/* Omarchy: the commands, the button, then what to do next. */
+#omarchy .actions { margin-top: 24px; }
+.omarchy-steps { margin-top: 56px; }
+pre.block.omarchy-key { margin-top: 32px; }

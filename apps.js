@@ -28,7 +28,7 @@
     .then((release) => {
       const asset = (release.assets || []).find((a) => a.name === dmg);
       if (!asset) return;
-      const version = release.tag_name.replace(/^v/, '');
+      const version = release.tag_name.replace(/^.*v(?=\d)/, '');
       const mb = Math.round(asset.size / 1048576);
       document.querySelectorAll('[data-version]').forEach((el) => {
         el.textContent = `Version ${version} · ${mb} MB · `;
